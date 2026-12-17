@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>루미마스터 뉴비 매뉴얼</title>
+<meta name="claude:search" content="루미마스터 시즌2(어둠과 정령) 콘텐츠별 세팅 매뉴얼. PVP, 보스 에라드라·맑음이·눈챠크로우에 쓸 루미를 한 마리씩 카드로 정리해 캐릭터 그림과 생김새 설명, 등급과 평점, 성격, 서브 스킬, 역할을 보여 준다. 카드마다 유튜브 영상의 해당 장면으로 넘어가는 링크가 있다. 덱 추천, 스킬 세팅, 공략 체크리스트.">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 콘텐츠 하나가 섹션 하나. 섹션 안에 출전 순서대로 루미 카드 3장(생김새·세팅·장면 링크), 아래에 운용 순서. */
+:root{--bg:#f4f2f8;--card:#fff;--ink:#231b3a;--mute:#6b6385;--line:#dcd7ea;--violet:#6a3fd1;--ice:#1c8fb5;--gold:#b7791f;
+--disp:"Do Hyeon","Apple SD Gothic Neo",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14101f;--card:#1e1830;--ink:#ece8f7;--mute:#a59dc0;--line:#352c50;--violet:#b095ff;--ice:#5cc8ea;--gold:#e8b45a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14101f;--card:#1e1830;--ink:#ece8f7;--mute:#a59dc0;--line:#352c50;--violet:#b095ff;--ice:#5cc8ea;--gold:#e8b45a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:30px}
+h1,h2{font-family:var(--disp);font-weight:400;margin:0;text-wrap:balance}
+h3{margin:0;font:600 15.5px/1.35 var(--body)}
+a{color:var(--violet)}a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:10px;scroll-margin-top:12px}
+h2{font-size:25px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.sub{color:var(--mute);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card p{margin:0;font-size:14px}.card p.m{color:var(--mute);font-size:13.5px}
+.tag{font:500 11px/1 var(--body);border-radius:4px;padding:3px 6px;margin-left:6px;vertical-align:2px;border:1px solid var(--line);color:var(--mute)}
+.tag.n{background:var(--violet);border-color:var(--violet);color:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-size:34px;line-height:1.1}
+header p{margin:8px 0 0;color:var(--mute)}
+.note{border-left:3px solid var(--gold);background:var(--card);padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--card);color:var(--ink)}
+</style>
+<header>
+<h1>루미마스터 뉴비 매뉴얼</h1>
+<p>시즌2 어둠과 정령 · 콘텐츠별 루미와 스킬 세팅 · 2026년 12월 17일 개정</p>
+</header>
+<div class="note"><strong>이름 옆 그림으로 루미를 알아볼 수 있습니다.</strong> 그림은 냥토햄 영상의 카드 화면을 캡처한 것과 팬 도감 사이트 lumimaster.org의 그림입니다. 카드의 <em>생김새</em>는 그림을 글로 옮긴 것이고, <em>카드 화면 보기</em>를 누르면 그 루미가 나오는 장면으로 넘어갑니다. 내용 출처는 유튜브 냥토햄(덱·보스)과 GM타에루(성격) 영상입니다.</div>
+<nav aria-label="목차"><a href="#shop">확보 목록</a><a href="#pvp">PVP</a><a href="#era">에라드라</a><a href="#malg">맑음이</a><a href="#nun">눈챠크로우</a><a href="#alt">다른 PVP 덱</a><a href="#rule">성격·등급</a><a href="#spirit">빛의정령</a><a href="#src">영상</a></nav>
+
+<style>
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:12px;white-space:nowrap}
+tr:last-child td{border-bottom:0}td b{font-weight:600}
+.ptbl{border-radius:8px}.ptbl table{min-width:480px;font-size:13px}.ptbl tr.g td{background:var(--bg);color:var(--mute);font-size:12px;font-weight:600;padding:5px 10px}.ptbl td:nth-child(-n+3){white-space:nowrap}
+td img.th{width:32px;height:32px;object-fit:cover;object-position:50% 35%;border-radius:7px;border:1px solid var(--line);background:#f3e7c9;vertical-align:middle;margin-right:7px}
+#shop td:first-child{white-space:nowrap}
+</style>
+<section id="shop">
+<h2>확보 목록</h2>
+<p class="sub">서리 프로드라 레인보우를 이미 갖고 있다는 전제. 여섯 마리로 PVP와 보스 두 종이 끝납니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>루미</th><th>쓰는 곳</th><th>등급</th><th>평점</th><th>레벨</th><th>성격</th><th>서브 스킬</th></tr></thead>
+<tbody>
+<tr><td><b>서리 프로드라</b></td><td>PVP · 에라드라 · 맑음이</td><td>레인보우(보유)</td><td>골드 기준 89</td><td>최대(150)</td><td>장난꾸러기</td><td>눈사태</td></tr>
+<tr><td><b>글레이루</b></td><td>PVP · 에라드라</td><td>골드</td><td>85</td><td>130 이상</td><td>느긋</td><td>얼음파편</td></tr>
+<tr><td><b>펭츄</b></td><td>PVP</td><td>골드</td><td>82</td><td>PVP는 무관</td><td>장난꾸러기</td><td>얼음파편</td></tr>
+<tr><td><b>다트로우</b></td><td>에라드라</td><td>골드</td><td>84</td><td>130 이상</td><td>장난꾸러기 ※</td><td>뇌광</td></tr>
+<tr><td><b>프로곤</b></td><td>맑음이</td><td>골드</td><td>86 ◆</td><td>100 ◆</td><td>느긋 ※</td><td>강설</td></tr>
+<tr><td><b>블레이드로우</b></td><td>맑음이</td><td>골드</td><td>84</td><td>140 ◆</td><td>장난꾸러기 ※</td><td>얼음파편발사</td></tr>
+</tbody></table></div>
+<p class="sub">표시 없는 평점은 영상이 말한 구매 기준입니다. ◆는 기준이 따로 없어서 크리에이터가 보스 영상에서 실제로 쓴 개체의 수치를 읽은 것입니다(프로곤 칸은 프로드라 골드 100레벨, 블레이드로우는 레인보우 140레벨, 다트로우는 레인보우 130레벨 개체). 그 점수로 공략이 됐다는 뜻이지 최소 기준은 아닙니다. 다트로우와 블레이드로우의 평점은 골드 기준 84입니다(영상 속 레인보우 개체는 85).</p>
+<p class="sub">※는 영상에 성격이 나오지 않아 역할에 맞춰 제가 고른 추천입니다. 평점은 성격이 반영된 수치라서, 성격을 먼저 맞추고 평점을 봐야 합니다.</p>
+<p class="sub">획득처: 글레이루 레인보우는 설산·메아리 협곡, 다트로우 레인보우는 메아리 협곡, 프로곤·블레이드로우 레인보우는 빙정산맥 포획. 골드는 전부 거래소 구매.</p>
+</section>
+
+<style>
+.trio{display:flex;flex-direction:column;gap:8px}
+.lumi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:76px 1fr;gap:2px 12px}
+.lumi>figure{grid-row:span 6;margin:0;position:relative;width:76px;height:76px}
+.lumi>figure img{display:block;width:76px;height:76px;object-fit:cover;object-position:50% 35%;border-radius:10px;border:1px solid var(--line);background:#f3e7c9}
+.lumi>figure i{position:absolute;left:-6px;top:-6px;font:400 15px/22px var(--disp);font-style:normal;width:22px;height:22px;border-radius:6px;text-align:center;color:var(--card);background:var(--ice)}
+.lumi h3 small{font-weight:400;color:var(--mute);font-size:12.5px;margin-left:6px}
+.lumi dl{margin:0;display:grid;grid-template-columns:62px 1fr;gap:1px 8px;font-size:13.5px}
+.lumi dt{color:var(--mute)}.lumi dd{margin:0}
+.lumi a{font-size:12.5px;justify-self:start}
+ol.play{margin:0;padding-left:20px;font-size:14px}ol.play li{margin-bottom:3px}
+</style>
+
+<section id="pvp">
+<h2>PVP · 폭설 얼음 덱</h2>
+<p class="sub">시즌1 루미 없이 굴리는 덱. 번호가 출전 순서입니다.</p>
+<div class="trio" id="d-pvp"></div>
+<div class="card"><h3>굴리는 순서</h3>
+<ol class="play">
+<li>글레이루가 날씨를 폭설로 바꿉니다. 얼음 피해가 20% 오릅니다.</li>
+<li>글레이루와 펭츄가 얼음 스킬로 상대에게 동상을 쌓습니다. 동상 1중첩마다 받는 스킬 위력이 10 늘어납니다.</li>
+<li>폭설 중에는 얼음 스킬을 쓸 때마다 서리 프로드라의 얼음칼날이 쌓입니다.</li>
+<li>서리 프로드라를 내서 빠른 평타로 에너지를 모으고 메인 스킬로 끝냅니다.</li>
+</ol>
+<p class="m">시즌1 프리울이나 크리울이 있으면 펭츄 자리에 넣습니다.</p></div>
+</section>
+
+<section id="era">
+<h2>보스 · 에라드라</h2>
+<p class="sub">시즌 두 번째 보스. 과금과 상관없이 240만점대가 나오는 최종 빌드. 빛의정령 스킬은 전력.</p>
+<div class="trio" id="d-era"></div>
+<div class="card"><h3>조작</h3>
+<ol class="play">
+<li>선발 글레이루로 시작합니다.</li>
+<li>에라드라의 유성질주를 맞은 뒤 다트로우로 교체합니다.</li>
+<li>이후 순서는 영상을 따라가세요. 여기까지만 화면에서 확인했습니다.</li>
+</ol></div>
+<div class="card"><h3>다른 빌드</h3>
+<p class="m"><b>글레이루 아종이 있으면</b> 글레이루 아종 · 다트로우 · 서리 프로드라, 서브는 없음 · 뇌광 · 눈사태.</p>
+<p class="m"><b>소과금</b> 오정슈슈 · 빛물결이 아종 · 암낫벳, 서브는 암낫벳만 어둠의 기습. 오정슈슈가 에너지 9일 때 쓰러지도록 레벨을 맞춰야 합니다.</p>
+<p class="m">세부 조작 순서는 <a href="https://www.youtube.com/watch?v=oVv9DOD0ylg">영상</a>에서 확인하세요. 이 페이지는 설명란의 빌드만 옮겼습니다.</p></div>
+</section>
+
+<section id="malg">
+<h2>보스 · 맑음이</h2>
+<p class="sub">시즌 세 번째 보스. 분홍 치마를 입은 흰 얼굴의 날씨 인형 모습입니다. 빛의정령 스킬은 전력.</p>
+<div class="trio" id="d-malg"></div>
+<div class="card"><h3>조작</h3>
+<ol class="play">
+<li>선발 프로곤이 강설로 눈 날씨를 깝니다.</li>
+<li>빛의정령 스킬 전력을 켭니다.</li>
+<li>맑음이가 스킬을 쓴 직후에 서브 스킬과 메인 스킬을 바로 이어 씁니다.</li>
+</ol>
+<p class="m"><b>프로곤이 없으면</b> 블레이드로우 · 점핑츄 · 서리 프로드라, 서브는 얼음파편발사 · 없음 · 강설. 펭츄가 아니라 점핑츄입니다.</p></div>
+</section>
+
+<section id="nun">
+<h2>보스 · 눈챠크로우</h2>
+<p class="sub">시즌 첫 번째 보스. 빛의정령 스킬은 격려. 위 여섯 마리와 겹치지 않으니 다시 열릴 때만 준비하면 됩니다.</p>
+<div class="tbl"><table>
+<thead><tr><th>구간</th><th>루미(출전 순서)</th><th>서브 스킬</th><th>메모</th></tr></thead>
+<tbody>
+<tr><td><b>완전 뉴비</b></td><td>오정슈슈 · 스태프로우 · 벚꽃 핑크곤</td><td>없음 · 정화의바람 · 별똥별</td><td>골드 150 또는 레인보우 140 레벨. 스태프로우는 정화의바람 3번 쓸 때까지만 버티면 됨 · <a href="https://www.youtube.com/watch?v=pQNL8DYbkhQ">영상</a></td></tr>
+<tr><td><b>무·소과금 최종</b></td><td>오정슈슈 · 빛물결이 아종 · 벚꽃 핑크곤</td><td>없음 · 별의환몽 · 별똥별</td><td>일반 빛물결이로 대체 불가 · <a href="https://www.youtube.com/watch?v=37zs6Q4hMMA">영상</a></td></tr>
+<tr><td>과금</td><td>장근 · 오정슈슈 · 황제 동동이</td><td>없음 · 없음 · 튼튼한몸</td><td><a href="https://www.youtube.com/watch?v=_AVzkkHOHYE">영상</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="alt">
+<h2>다른 PVP 덱</h2>
+<p class="sub">얼음 덱이 막힐 때의 대안 두 개. 역시 시즌1 루미가 필요 없습니다.</p>
+<h3>회복 버티기 덱</h3>
+<div class="trio" id="d-heal"></div>
+<p class="sub">앞의 둘이 팀이 스킬을 쓸 때마다 회복되는 효과를 깔고, 벚꽃 핑크곤이 맞으면서 회복하고 딜합니다. 벚꽃춤 4중첩 뒤 메인 스킬이 핵심입니다.</p>
+<h3>피로 덱</h3>
+<div class="trio" id="d-tired"></div>
+<p class="sub">햄스카가 올린 공격·방어를 교체로 넘기고, 록샤르가 치명타를 막아 주고, 슬리피가 흡혈과 수면유도로 버팁니다. 딜은 피로 피해가 넣습니다.</p>
+</section>
+
+<section id="rule">
+<h2>성격과 등급 원리</h2>
+<div class="card"><h3>성격 12종: +10% 하나, −10% 하나</h3>
+<p>전투에 안 쓰는 <b>작업</b>이 깎이는 성격을 고르면 손해가 없습니다.</p>
+<p class="m">성격은 모두 12종이고, 게임 안에서는 <b>개성</b>이라고 부릅니다. 네 스탯(공격·방어·생명력·작업) 중 하나가 10% 오르고 다른 하나가 10% 깎입니다.</p>
+<div class="tbl ptbl"><table>
+<thead><tr><th>성격</th><th>+10%</th><th>−10%</th><th>장점</th><th>단점</th></tr></thead>
+<tbody>
+<tr class="g"><td colspan="5">전투용 · 작업이 깎여서 전투 손해가 없음</td></tr>
+<tr><td><b>장난꾸러기</b></td><td>공격</td><td>작업</td><td>딜이 그대로 10% 오름. 딜러의 기본 선택</td><td>작업장에 두면 효율이 떨어짐</td></tr>
+<tr><td><b>게으름</b></td><td>방어</td><td>작업</td><td>받는 피해가 줄어 오래 버퍀. 방어가 중요한 역</td><td>작업장에 두면 효율이 떨어짐</td></tr>
+<tr><td><b>느긋</b></td><td>생명력</td><td>작업</td><td>체력이 늘어 선발과 버티는 역에 좋음</td><td>작업장에 두면 효율이 떨어짐</td></tr>
+<tr class="g"><td colspan="5">전투 스탯끼리 맞바꿈 · 얻는 만큼 잃음</td></tr>
+<tr><td><b>용감</b></td><td>공격</td><td>생명력</td><td>딜이 오름</td><td>체력이 줄어 빨리 쓰러짐</td></tr>
+<tr><td><b>열정</b></td><td>공격</td><td>방어</td><td>딜이 오름</td><td>맞을 때 더 아픔</td></tr>
+<tr><td><b>냉정</b></td><td>방어</td><td>공격</td><td>단단해짐</td><td>딜이 줄어듦. 딜을 안 하는 보조에만 쓸 만함</td></tr>
+<tr><td><b>예민</b></td><td>방어</td><td>생명력</td><td>방어가 오름</td><td>버티는 스탯끼리 바꿔서 이득이 작음</td></tr>
+<tr><td><b>강인</b></td><td>생명력</td><td>공격</td><td>체력이 늘어남</td><td>딜이 줄어듦. 딜을 안 하는 보조에만 쓸 만함</td></tr>
+<tr><td><b>호탕</b></td><td>생명력</td><td>방어</td><td>체력이 늘어남</td><td>버티는 스탯끼리 바꿔서 이득이 작음</td></tr>
+<tr class="g"><td colspan="5">작업용 · 전투에 쓰면 손해</td></tr>
+<tr><td><b>성실</b></td><td>작업</td><td>공격</td><td>작업 효율이 오름. 작업장 전용 루미에 좋음</td><td>전투에 내면 딜이 줄어듦</td></tr>
+<tr><td><b>집중</b></td><td>작업</td><td>방어</td><td>작업 효율이 오름</td><td>전투에 내면 더 아프게 맞음</td></tr>
+<tr><td><b>승부욕</b></td><td>작업</td><td>생명력</td><td>작업 효율이 오름</td><td>전투에 내면 빨리 쓰러짐</td></tr>
+</tbody></table></div>
+<p class="m">전투 루미는 장난꾸러기·게으름·느긋 셋 중에서 고르면 됩니다. 작업장에만 두는 루미는 반대로 이 셋을 피하고 성실·집중·승부욕을 고릅니다. 스탯 변화는 GM타에루 영상 화면에서 확인했고, 장점과 단점 설명은 그 수치를 풀어 쓴 것입니다.</p>
+<p class="m">수정 구슬로 바꿀 수 있지만 사서 쓰는 아이템입니다. 거래소에서 처음부터 맞는 성격을 사는 쪽이 쌉니다.</p></div>
+<div class="card"><h3>평점 읽는 법</h3>
+<p>카드 왼쪽 위 숫자가 평점입니다. 영상 속 카드 4장으로 맞춰 보니 <b>공격·방어·생명력·작업 네 수치의 평균</b>과 일치했습니다. 예: 96 · 92 · 90 · 62면 85점.</p>
+<p class="m">공식 설명을 본 게 아니라 역산한 것입니다. 작업 수치도 평균에 들어가므로, 같은 평점이면 작업이 낮고 전투 스탯이 높은 개체가 실전에서 더 좋습니다.</p></div>
+<div class="card"><h3>골드로 충분한 자리, 레인보우가 좋은 자리</h3>
+<p class="m">보조 역할은 골드로 충분하고 메인 딜러(서리 프로드라)만 레인보우 권장입니다. 골드는 거래소에서 평점과 성격을 골라 살 수 있습니다. 눈챠크로우 기준으로 골드 150레벨이 레인보우 140레벨과 같은 취급이었습니다. 골드가 성급을 올리기 쉬워서라는 설명은 확인하지 못했습니다.</p></div>
+<div class="card"><h3>서브 스킬</h3>
+<p class="m">두 번째 스킬 칸은 레벨 40 돌파 후 열립니다. 스킬마다 골드로 개방하는 것도 있습니다.</p></div>
+</section>
+
+<section id="spirit">
+<h2>빛의정령</h2>
+<p class="sub">레벨과 성급을 올리면 보유 루미 전체에 스탯 보너스. 시즌이 끝나도 스탯과 세트 효과는 남습니다.</p>
+<div class="card"><h3>성급: 시즌 끝나기 전 5성 순서</h3>
+<p><b>컬러링</b> 마술사 · 여황제 · 교황 → 황제 · 연인 → 여제사장</p>
+<p><b>레인보우</b> 데스로우 · 달빛궤도 · 기린 · 주작 → 황제동동</p>
+<p><b>골드</b> 핑크드라 · 쪽쪽조개 · 치브덕 · 팔계리푸 · 오정슈슈 · 오공동동 · 삼장장근 · 프로곤 · 스라니 · 지퍼구미</p>
+<p class="m">이후 세트: 구름따라 유랑 → 까마귀 소대를 5성, 전광의 협주곡 · 도마뱀 오행 · 삼매의 진화는 1성씩.</p></div>
+<div class="card"><h3>레벨</h3>
+<p>컬러링 → 레인보우 → 공격력 % 보너스 골드 → 나머지 골드. 레벨 재료는 흔하니 아끼지 않습니다.</p>
+<p class="m"><a href="https://www.youtube.com/watch?v=fUPNqhTT-oI&t=126s">요약표 장면 · 2:06</a></p></div>
+</section>
+
+<style>.src ul{margin:0;padding-left:18px;font-size:14px}.src li{margin-bottom:5px}</style>
+<section id="src" class="src">
+<h2>영상</h2>
+<ul>
+<li>냥토햄 · PVP 덱 <a href="https://www.youtube.com/watch?v=8yLYFNuX0vc">(1) 얼음</a> <a href="https://www.youtube.com/watch?v=0h6MrlisAT8">(2) 회복</a> <a href="https://www.youtube.com/watch?v=fBBQfmbjlz0">(3) 피로</a></li>
+<li>냥토햄 · 에라드라 <a href="https://www.youtube.com/watch?v=oVv9DOD0ylg">최종</a> · <a href="https://www.youtube.com/watch?v=ArHMThkPBjQ">소과금</a></li>
+<li>냥토햄 · 맑음이 <a href="https://www.youtube.com/watch?v=zWQ-ezY_Xjk">최종</a> · <a href="https://www.youtube.com/watch?v=C2MJ2mYceZ8">프로곤 없는 빌드</a></li>
+<li>냥토햄 · <a href="https://www.youtube.com/watch?v=fUPNqhTT-oI">빛의정령</a> · GM타에루 · <a href="https://www.youtube.com/watch?v=bQB0IkY_uu0">역할별 추천 개성</a></li>
+</ul>
+<p class="sub">확인 못 한 것: 다트로우·프로곤·블레이드로우의 공식 구매 기준 평점과 성격(실사용 개체 수치로 대신함), 에라드라 영상 속 글레이루의 평점(자막에 가려짐), 슬리피·록샤르 평점. 두 채널 모두 규모가 작아 교차 검증은 안 됐습니다.</p>
+<p class="sub">그림 출처: 펭츄·햄스카·록샤르·슬리피는 lumimaster.org(비공식 팬 도감), 나머지는 냥토햄 영상의 카드 화면 캡처. 루미 그림의 권리는 게임사에 있습니다.</p>
+</section>
+
+</main>
+<script>
+const Y="https://www.youtube.com/watch?v=";
+const D={
+"d-pvp":[
+["글레이루","골드 평점 85 · 느긋","얼음파편 또는 서리결정","폭설 날씨 담당","하늘색 몸에 얼음빛 큰 뿔이 달린 사슴","oVv9DOD0ylg&t=5s"],
+["펭츄","골드 평점 82 · 장난꾸러기","얼음파편","동상 쌓기","검은 바가지 머리에 빨간 목도리를 두른 파란 펭귄","8yLYFNuX0vc&t=20s"],
+["서리 프로드라","레인보우 보유분 · 장난꾸러기(골드면 평점 89)","눈사태","마무리 딜러","흰 몸에 하늘색 얼음 결정 가시가 돋은 큰 용. 아종은 연보라색","oVv9DOD0ylg&t=27s"]],
+"d-era":[
+["글레이루","골드 가능, 130레벨 이상 필수 · 느긋","얼음파편발사","선발, 날씨","하늘색 몸에 얼음빛 큰 뿔이 달린 사슴","oVv9DOD0ylg&t=5s"],
+["다트로우","골드 가능, 130레벨 이상 필수 · 골드 평점 84 · 장난꾸러기 ※","뇌광","유성질주를 맞은 뒤 교체로 등장","흰 얼굴에 파란 깃, 번개 무늬 두건을 쓴 새","oVv9DOD0ylg&t=17s"],
+["서리 프로드라","레인보우 보유분 · 레벨은 최대(150)","눈사태","메인 딜러","흰 몸에 하늘색 얼음 결정 가시가 돋은 큰 용","oVv9DOD0ylg&t=27s"]],
+"d-malg":[
+["프로곤","골드 권장 · 평점 86 ◆ · 100레벨 ◆ · 느긋 ※","강설","선발, 눈 날씨. 프로드라로 대체 가능","하늘색 몸에 얼음 결정 모양 갈기와 뿔이 달린 아기 용. 그림은 영상에 나온 프로드라 카드","zWQ-ezY_Xjk&t=6s"],
+["블레이드로우","골드 가능 · 골드 평점 84 · 140레벨 ◆ · 장난꾸러기 ※","얼음파편발사","유리 속성으로 때리면 아군 전체에 수련 중첩","하늘색 깃털에 검을 든 새 검사","zWQ-ezY_Xjk&t=23s"],
+["서리 프로드라","레인보우 권장 · 레벨은 최대","눈사태","메인 딜러. 아종도 가능","흰 몸에 하늘색 얼음 결정 가시가 돋은 큰 용","zWQ-ezY_Xjk&t=34s"]],
+"d-heal":[
+["빛물결이","골드 88점 · 느긋 · 아종 불가","마술","스킬 사용 때 팀 회복, 상대 빛의정령 강탈","민트색 몸에 나비 날개가 달린 요정","0h6MrlisAT8&t=6s"],
+["카프리콘","골드 85점 · 느긋","영상에 없음","추가 회복과 상태이상 감소. 카프리코를 사서 진화","흰 몸에 보라 무늬, 노란 지느러미의 바다염소","0h6MrlisAT8&t=27s"],
+["벚꽃 핑크곤","골드 86점 · 장난꾸러기 또는 느긋","빛의 일격","맞으면서 회복하는 딜러. 핑크곤을 사서 진화","분홍 겉아가미가 달린 흰 배의 아홀로틀형 용","0h6MrlisAT8&t=38s"]],
+"d-tired":[
+["햄스카","골드 83점 · 게으름 또는 느긋 · 아종 가능","흙의술 또는 마술","공격·방어 올리고 교체로 넘기기","갈색과 흰색 털의 햄스터","fBBQfmbjlz0&t=7s"],
+["록샤르","영상에 기준 없음","암석장벽","방어가 오른 아군은 치명타를 안 맞음. 냥샤르의 땅 형태","갈색 바위 갑옷과 뾰족한 등 가시를 두른 크림색 몸, 주황 눈","fBBQfmbjlz0&t=46s"],
+["슬리피","영상에 기준 없음","수면유도","흡혈과 회복으로 버티기","분홍과 연보라 몸으로 구름 베개에 엎드려 자는 맥","fBBQfmbjlz0&t=80s"]]};
+const IMG={"글레이루":"glairu","펭츄":"pengchu","서리 프로드라":"frodra","다트로우":"dartrow","프로곤":"frogon","블레이드로우":"bladerow","빛물결이":"bitmul","카프리콘":"capricon","벚꽃 핑크곤":"pinkgon","햄스카":"hamska","록샤르":"rockshar","슬리피":"sleepy"};
+document.querySelectorAll("#shop tbody td:first-child b").forEach(b=>{const f=IMG[b.textContent.trim()];if(f)b.insertAdjacentHTML("beforebegin",`<img class="th" src="img/${f}.png" alt="" loading="lazy">`)});
+for(const id in D)document.getElementById(id).innerHTML=D[id].map(([n,g,s,r,look,v],i)=>`<div class="lumi"><figure><img src="img/${IMG[n]}.png" alt="${n} 그림" loading="lazy"><i>${i+1}</i></figure><h3>${n} <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent('루미마스터 '+n)}" style="font-weight:400;font-size:12.5px;margin-left:6px">그림 검색</a></h3><dl><dt>등급·성격</dt><dd>${g}</dd><dt>서브 스킬</dt><dd>${s}</dd><dt>역할</dt><dd>${r}</dd><dt>생김새</dt><dd>${look}</dd></dl><a href="${Y+v}">카드 화면 보기</a></div>`).join("");
+</script>
+</body>
+</html>
